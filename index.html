@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahal mo pa ba? ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+  <div id="question">
+    <div class="heart">❤️</div>
+    <h1>Mahal mo pa ba?</h1>
+    <p>Choose your answer...</p>
+    <div class="buttons">
+      <button id="yes">YES 💗</button>
+      <button id="no">NO 💔</button>
+    </div>
+  </div>
+
+  <div id="videoBox" class="hidden">
+    <video id="video" controls autoplay playsinline>
+      <source src="yes.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const question = document.getElementById("question");
+const videoBox = document.getElementById("videoBox");
+const video = document.getElementById("video");
+
+function moveNoButton() {
+  const padding = 20;
+  const maxX = window.innerWidth - no.offsetWidth - padding;
+  const maxY = window.innerHeight - no.offsetHeight - padding;
+
+  no.style.position = "fixed";
+  no.style.left = Math.max(padding, Math.random() * maxX) + "px";
+  no.style.top = Math.max(padding, Math.random() * maxY) + "px";
+}
+
+// Avoid clicking NO with mouse or touch.
+no.addEventListener("mouseenter", moveNoButton);
+no.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+no.addEventListener("click", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+
+// YES plays the uploaded video automatically.
+yes.addEventListener("click", () => {
+  question.classList.add("hidden");
+  no.style.display = "none";
+  videoBox.classList.remove("hidden");
+  video.currentTime = 0;
+  video.play();
+});
+</script>
+</body>
+</html>
